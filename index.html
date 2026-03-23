@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juice Shop Clone - Login</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            display: flex; 
+            justify-content: center; 
+            margin-top: 50px; 
+            background-color: #f4f4f9;
+        }
+        .login-container { 
+            border: 1px solid #ccc; 
+            padding: 30px; 
+            border-radius: 8px; 
+            width: 320px; 
+            background-color: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        .error { 
+            color: #d9534f; 
+            font-size: 0.9em; 
+            display: none; 
+            margin-bottom: 15px; 
+            padding: 10px;
+            background-color: #fdf7f7;
+            border-left: 4px solid #d9534f;
+        }
+        label {
+            font-weight: bold;
+            font-size: 0.9em;
+            color: #555;
+            display: block;
+            margin-top: 10px;
+        }
+        input { 
+            width: 90%; 
+            padding: 10px; 
+            margin: 8px 0 15px 0; 
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button { 
+            width: 100%; 
+            padding: 12px; 
+            background-color: #ff9900; 
+            border: none; 
+            color: white; 
+            font-size: 1em;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer; 
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #e68a00;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-container">
+    <h2>Login</h2>
+    <div id="error-message" class="error"></div>
+    <form id="loginForm" action="/login" method="POST" onsubmit="return validateForm()">
+        <label for="email">Email</label>
+        <input type="text" id="email" name="email" placeholder="Enter your email">
+        
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter your password">
+        
+        <button type="submit">Log In</button>
+    </form>
+</div>
+
+<script>
+    function validateForm() {
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const errorDiv = document.getElementById('error-message');
+        
+        // 1. Check for empty fields
+        if (email.trim() === "" || password.trim() === "") {
+            errorDiv.textContent = "Fields cannot be empty.";
+            errorDiv.style.display = "block";
+            return false;
+        }
+        
+        // 2. Check if email contains '@'
+        if (!email.includes('@')) {
+            errorDiv.textContent = "Please enter a valid email containing '@'.";
+            errorDiv.style.display = "block";
+            return false;
+        }
+        
+        // 3. Check password length
+        if (password.length < 8) {
+            errorDiv.textContent = "Password must be at least 8 characters long.";
+            errorDiv.style.display = "block";
+            return false;
+        }
+        
+        // If all validations pass, hide error and allow submission
+        errorDiv.style.display = "none";
+        return true; 
+    }
+</script>
+</body>
+</html>
